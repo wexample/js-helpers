@@ -2,9 +2,11 @@
  * Whether a value is a promise, or anything that can be awaited as one.
  */
 export function promiseIsLike(value: unknown): value is PromiseLike<unknown> {
-  return value !== null
-    && (typeof value === 'object' || typeof value === 'function')
-    && typeof (value as { then?: unknown }).then === 'function';
+  return (
+    value !== null &&
+    (typeof value === 'object' || typeof value === 'function') &&
+    typeof (value as { then?: unknown }).then === 'function'
+  );
 }
 
 /**
@@ -14,7 +16,10 @@ export function promiseIsLike(value: unknown): value is PromiseLike<unknown> {
  * zone loading what it was told to show —, the caller going on once they have,
  * or once it stops waiting for them.
  */
-export async function promiseAllSettledWithin(promises: PromiseLike<unknown>[], timeoutMs: number): Promise<boolean> {
+export async function promiseAllSettledWithin(
+  promises: PromiseLike<unknown>[],
+  timeoutMs: number
+): Promise<boolean> {
   if (!promises.length) {
     return true;
   }
