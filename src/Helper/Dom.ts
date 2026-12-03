@@ -140,3 +140,30 @@ export function domScrollToBottom(
     });
   }
 }
+
+// The text of an element as a reader reads it: the words of its parts kept
+// apart — `textContent` runs `<em>the request</em><span>of type</span>`
+// together, and so does `innerText` when a layout, not a space, sets them
+// apart —, a space between every two pieces of text, none before a
+// punctuation mark, every run of space one.
+export function domReadText(el: Element | null | undefined): string {
+  if (!el) {
+    return '';
+  }
+
+  return domReadTextNodes(el)
+    .replace(/\s+/g, ' ')
+    .replace(/ ([.,;:!?)\]])/g, '$1')
+    .trim();
+}
+
+function domReadTextNodes(el: Element): string {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const parts: string[] = [];
+
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    parts.push(node.nodeValue ?? '');
+  }
+
+  return parts.join(' ');
+}
